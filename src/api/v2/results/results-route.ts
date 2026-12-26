@@ -1,6 +1,7 @@
 import { Router } from "express";
 import * as v from "valibot";
 
+import { asyncWrapper } from "../../middleware/async-wrapper";
 import * as resultsController from "./results-controller";
 import {
   isAFutureDate,
@@ -23,7 +24,7 @@ export const resultsRouterV2 = Router();
  *         description: Returns today's results.
  *
  */
-resultsRouterV2.get("/today", resultsController.getResultsToday);
+resultsRouterV2.get("/today", asyncWrapper(resultsController.getResultsToday));
 
 /**
  * @swagger
@@ -85,5 +86,5 @@ resultsRouterV2.get(
     }),
     "params",
   ),
-  resultsController.getResultsByDate,
+  asyncWrapper(resultsController.getResultsByDate),
 );

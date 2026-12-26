@@ -1,20 +1,9 @@
-import type { NextFunction, Request, Response } from "express";
 import { Router } from "express";
 
+import { asyncWrapper } from "../../middleware/async-wrapper";
 import * as resultsController from "./results-controller";
 
 export const resultsRouterV1 = Router();
-
-// TODO: remove when express gets updated to 5+
-function asyncWrapper(cb: Function) {
-  return async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      await cb(req, res, next);
-    } catch (error: any) {
-      next(error);
-    }
-  };
-}
 
 /**
  * @swagger
