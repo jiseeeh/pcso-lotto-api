@@ -11,7 +11,7 @@ import type {
 import { hasVolatileValues } from "./has-volatile-results";
 import { parseCity } from "./parse-city";
 import { acquireLock, cacheData, getCachedData } from "./results.cache";
-import { isSameDate, isToday, parseDate } from "./utils/date";
+import { isSameDate, parseDate } from "./utils/date";
 
 type CollectedGame = {
   gameId: GameID;
@@ -53,18 +53,14 @@ export const extractGameResults = async (source: GameResultsSource) => {
     results: {},
   };
 
-  const lockKey = isToday(source.date)
-    ? "results:today-lock"
-    : `results:date-${source.date}-lock`;
-
-  let lockOwned = false;
+  let lockKey: string | null = null;
   const now = source.date ? parseDate(source.date) : new Date();
   const collected = new Map<string, CollectedGame>();
 
   try {
     const document = await cheerio.fromURL(source.url);
-    lockOwned = await acquireLock(source.date);
-    if (!lockOwned) {
+    lockKey = await acquireLock(source.date);
+    if (!lockKey) {
       logger.info(
         `[V2] Waiting for lock to be released for date ${source.date}`,
       );
@@ -143,6 +139,6 @@ export const extractGameResults = async (source: GameResultsSource) => {
       "Failed to fetch results. Please try again later.",
     );
   } finally {
-    if (lockOwned) await redisClient.del(lockKey);
+    if (lockKey) await redisClient.del(lockKey);
   }
 };

@@ -42,7 +42,7 @@ export const parseDate = (date: string): Date => {
 export const isSameDate = (dateA: Date, dateB: Date) =>
   dateA.getFullYear() === dateB.getFullYear() &&
   dateA.getMonth() === dateB.getMonth() &&
-  dateA.getDay() === dateB.getDay();
+  dateA.getDate() === dateB.getDate();
 
 export const isWithinMonthDays = (date: string) => {
   const { day, year, givenMonthIndex } = decomposeDateString(date);
@@ -81,7 +81,7 @@ export const isWithinValidDate = (date: string) => {
 };
 
 export const isAFutureDate = (date: string) => {
-  const now = new Date();
+  const now = parseDate(getToday());
 
   const { day, year, givenMonthIndex } = decomposeDateString(date);
 
@@ -94,9 +94,7 @@ export const isAFutureDate = (date: string) => {
   return givenDate <= now;
 };
 
-export const isToday = (date: string): boolean => {
-  const { day, givenMonthIndex, year } = decomposeDateString(date);
-
+export const getToday = (): string => {
   const now = new Date();
   const nowParts = new Intl.DateTimeFormat(LOCALE, {
     ...LOCALE_OPTIONS,
@@ -115,11 +113,7 @@ export const isToday = (date: string): boolean => {
       {} as { day: number; month: number; year: number },
     );
 
-  const isSameDate =
-    parseInt(year, 10) === nowParts.year &&
-    // add 1 to givenMonthIndex since it's 0-indexed but the formatted month is 1-indexed
-    givenMonthIndex + 1 === nowParts.month &&
-    parseInt(day, 10) === nowParts.day;
-
-  return isSameDate;
+  return `${MONTHS[nowParts.month - 1]}-${nowParts.day}-${nowParts.year}`;
 };
+
+export const isToday = (date: string): boolean => date === getToday();

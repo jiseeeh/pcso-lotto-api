@@ -6,9 +6,6 @@ import {
   ResultTime,
 } from "./results-enum";
 
-export const RESULTS_TODAY_URL =
-  "https://www.lottopcso.com/lotto-result-today-summary/";
-
 export const RESULTS_BY_DATE_URL =
   "https://www.lottopcso.com/pcso-lotto-result-";
 
