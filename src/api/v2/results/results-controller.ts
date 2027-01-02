@@ -1,32 +1,21 @@
 import type { Request, Response } from "express";
 
-import {
-  LOCALE,
-  LOCALE_OPTIONS,
-  RESULTS_BY_DATE_URL,
-  RESULTS_TODAY_URL,
-} from "../../results/_constants";
+import { RESULTS_BY_DATE_URL } from "../../results/_constants";
 import { getResults } from "../../results/results-service";
-import { formatDate } from "./utils/date";
+import { getToday } from "./utils/date";
 
-export const getResultsToday = async (_req: Request, res: Response) => {
+// The summary page can omit draws that are still on standby after midnight.
+const sendResultsForDate = async (date: string, res: Response) => {
   const data = await getResults({
-    url: RESULTS_TODAY_URL,
-    date: formatDate(new Date().toLocaleDateString(LOCALE, LOCALE_OPTIONS)),
-  });
-
-  res.status(200).send(data);
-};
-
-export const getResultsByDate = async (req: Request, res: Response) => {
-  const { date } = req.params;
-
-  const url = RESULTS_BY_DATE_URL + date;
-
-  const data = await getResults({
-    url,
+    url: RESULTS_BY_DATE_URL + date,
     date,
   });
 
   res.status(200).send(data);
 };
+
+export const getResultsToday = (_req: Request, res: Response) =>
+  sendResultsForDate(getToday(), res);
+
+export const getResultsByDate = (req: Request, res: Response) =>
+  sendResultsForDate(req.params.date, res);

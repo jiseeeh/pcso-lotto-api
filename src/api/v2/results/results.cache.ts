@@ -1,18 +1,19 @@
 import { logger } from "../../../logger";
 import { redisClient } from "../../lib/redisClient";
 import type { ExtractedResults } from "../../results/results-types";
-import { isToday as isDateToday } from "./utils/date";
+import { isToday } from "./utils/date";
+
+// A request (or its TTL) can straddle midnight in Manila.
+const cacheKey = (date: string) => `results:date-${date}`;
 
 export const cacheData = async (data: ExtractedResults) => {
-  const isToday = isDateToday(data.date);
-
-  const key = isToday ? "results:today" : `results:date-${data.date}`;
+  const key = cacheKey(data.date);
 
   logger.info(
     `[V2] Caching results for date using V2 ${data.date} with key ${key}`,
   );
 
-  if (isToday) {
+  if (isToday(data.date)) {
     await redisClient.set(key, JSON.stringify(data), {
       EX: 60,
     });
@@ -25,8 +26,7 @@ export const cacheData = async (data: ExtractedResults) => {
 export const getCachedData = async (
   date: string,
 ): Promise<ExtractedResults | null> => {
-  const isToday = isDateToday(date);
-  const key = isToday ? "results:today" : `results:date-${date}`;
+  const key = cacheKey(date);
 
   const cachedData = await redisClient.get(key);
   if (cachedData) {
@@ -38,9 +38,8 @@ export const getCachedData = async (
   return null;
 };
 
-export const acquireLock = async (date: string): Promise<boolean> => {
-  const isToday = isDateToday(date);
-  const key = isToday ? "results:today-lock" : `results:date-${date}-lock`;
+export const acquireLock = async (date: string): Promise<string | null> => {
+  const key = `${cacheKey(date)}-lock`;
 
   const lockAcquired = await redisClient.set(key, "lock", {
     NX: true,
@@ -49,9 +48,9 @@ export const acquireLock = async (date: string): Promise<boolean> => {
 
   if (lockAcquired) {
     logger.info(`[V2] Lock acquired for key ${key}`);
-    return true;
+    return key;
   }
 
   logger.info(`[V2] Lock already held for key ${key}`);
-  return false;
+  return null;
 };
