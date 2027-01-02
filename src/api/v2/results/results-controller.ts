@@ -7,7 +7,7 @@ import { getToday } from "./utils/date";
 // The summary page can omit draws that are still on standby after midnight.
 const sendResultsForDate = async (date: string, res: Response) => {
   const data = await extractGameResults({
-    url: RESULTS_BY_DATE_URL + date,
+    url: `${RESULTS_BY_DATE_URL}${date}/`, // without the slash the site redirects
     date,
   });
 

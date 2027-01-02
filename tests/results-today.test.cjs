@@ -47,7 +47,7 @@ test("today reads the dated page and keeps pending draws at Manila midnight", as
 
 	assert.equal(
 		fromURL.mock.calls[0].arguments[0],
-		`${RESULTS_BY_DATE_URL}january-1-2027`,
+		`${RESULTS_BY_DATE_URL}january-1-2027/`,
 	);
 	assert.deepEqual(send.mock.calls[0].arguments[0], {
 		date: "january-1-2027",
