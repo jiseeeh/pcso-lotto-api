@@ -94,26 +94,7 @@ export const isAFutureDate = (date: string) => {
   return givenDate <= now;
 };
 
-export const getToday = (): string => {
-  const now = new Date();
-  const nowParts = new Intl.DateTimeFormat(LOCALE, {
-    ...LOCALE_OPTIONS,
-    year: "numeric",
-    month: "numeric",
-    day: "numeric",
-  })
-    .formatToParts(now)
-    .reduce(
-      (acc, part) => {
-        if (part.type === "day") acc.day = parseInt(part.value, 10);
-        if (part.type === "month") acc.month = parseInt(part.value, 10);
-        if (part.type === "year") acc.year = parseInt(part.value, 10);
-        return acc;
-      },
-      {} as { day: number; month: number; year: number },
-    );
-
-  return `${MONTHS[nowParts.month - 1]}-${nowParts.day}-${nowParts.year}`;
-};
+export const getToday = (): string =>
+  formatDate(new Date().toLocaleDateString(LOCALE, LOCALE_OPTIONS));
 
 export const isToday = (date: string): boolean => date === getToday();
