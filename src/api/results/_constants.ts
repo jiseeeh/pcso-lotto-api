@@ -16,16 +16,6 @@ export const GAME_IDS = [
   GameID.STL_SWER3,
   GameID.SLT_SWER3_LAPU_LAPU_CITY,
   GameID.SLT_SWER3_MANDAUE_CITY,
-  GameID.SWERTRES,
-  GameID.EZ2,
-  GameID.STL_PARES,
-  GameID.STL_SWER2,
-  GameID.STL_SWER4,
-  GameID.OLD_GRAND_LOTTO,
-  GameID.OLD_MEGA_LOTTO,
-  GameID.OLD_LOTTO,
-  GameID.OLD_SUPER_LOTTO,
-  GameID.OLD_ULTRA_LOTTO,
 ];
 
 export const MONTHS = [
@@ -45,6 +35,5 @@ export const MONTHS = [
 
 export const LOCALE = "en-PH";
 export const LOCALE_OPTIONS = {
-  hour12: false,
   timeZone: "Asia/Manila",
 };

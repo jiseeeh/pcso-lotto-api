@@ -11,18 +11,6 @@ export enum GameID {
   STL_SWER3 = "STL Swer3",
   SLT_SWER3_LAPU_LAPU_CITY = "STL Swer3 (Lapu-Lapu City)",
   SLT_SWER3_MANDAUE_CITY = "STL Swer3 (Mandaue City)",
-  // old data june 2 below
-  SWERTRES = "Swertres",
-  EZ2 = "EZ2",
-  STL_PARES = "STL Pares",
-  STL_SWER2 = "STL Swer2",
-  STL_SWER4 = "STL Swer4",
-  // ? oldest date available august 20, 2020
-  OLD_GRAND_LOTTO = "Grand Lotto 6/55",
-  OLD_MEGA_LOTTO = "Mega Lotto 6/45",
-  OLD_LOTTO = "Lotto 6/42",
-  OLD_ULTRA_LOTTO = "Ultra Lotto 6/58",
-  OLD_SUPER_LOTTO = "Super Lotto 6/49",
 }
 
 export enum Month {
