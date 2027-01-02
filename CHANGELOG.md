@@ -1,5 +1,25 @@
 # Changelog
 
+# [3.0.0](https://github.com/jiseeeh/pcso-lotto-api/compare/2.0.0...3.0.0) (2027-01-02)
+
+### Bug Fixes
+
+* fetch v2 today's results by Manila date across midnight ([#11](https://github.com/jiseeeh/pcso-lotto-api/issues/11)) ([96a65d3](https://github.com/jiseeeh/pcso-lotto-api/commit/96a65d31f3af10780e815df43cfa33b41ffe031c))
+* is today failing ([68dde72](https://github.com/jiseeeh/pcso-lotto-api/commit/68dde726f607d3542921319d716e99b8f5527572))
+* keep games drawn by multiple corporations from overriding each other ([#10](https://github.com/jiseeeh/pcso-lotto-api/issues/10)) ([e74478f](https://github.com/jiseeeh/pcso-lotto-api/commit/e74478fc26eccaaef45c5557a7af600c507a611d)), closes [#7](https://github.com/jiseeeh/pcso-lotto-api/issues/7)
+* port not reverted back to 3000 ([722d811](https://github.com/jiseeeh/pcso-lotto-api/commit/722d811b0d4682835c6c67c960159f83aacee5f4))
+* railway failing ([8b19cfc](https://github.com/jiseeeh/pcso-lotto-api/commit/8b19cfcbe1bc01ae35b914d51007d92164b39f4d))
+* stop failed v2 result fetches from crashing the server ([e3e86aa](https://github.com/jiseeeh/pcso-lotto-api/commit/e3e86aa1bfc1cfc5405be6e32fd3ed9609bcdcaa))
+
+### Features
+
+* improve caching in v2 ([#6](https://github.com/jiseeeh/pcso-lotto-api/issues/6)) ([632965f](https://github.com/jiseeeh/pcso-lotto-api/commit/632965f49d1ebe7a141a0386a2f307ef5ff62fbe))
+* remove v1 ([#15](https://github.com/jiseeeh/pcso-lotto-api/issues/15)) ([ca25d81](https://github.com/jiseeeh/pcso-lotto-api/commit/ca25d8176ea47f0e891b0ae57085e501b62cac37))
+
+### BREAKING CHANGES
+
+* /api/v1 links now return 410 Gone. Use /api/v2 instead, which covers results from june-3-2024 onwards.
+
 # [2.0.0](https://github.com/Jiseeeh/pcso-lotto-api/compare/1.4.0...2.0.0) (2026-02-23)
 
 
