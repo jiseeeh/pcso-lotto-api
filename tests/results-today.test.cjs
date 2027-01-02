@@ -11,7 +11,7 @@ const {
 	cacheData,
 	getCachedData,
 } = require("../src/api/v2/results/results.cache");
-const { isAFutureDate } = require("../src/api/v2/results/utils/date");
+const { isAFutureDate, isToday } = require("../src/api/v2/results/utils/date");
 
 const midnight = Date.parse("2026-12-31T16:00:00Z"); // January 1 in Manila
 
@@ -63,6 +63,7 @@ test("yesterday's live cache and lock do not carry over to today", async (t) => 
 	t.mock.timers.enable({ apis: ["Date"], now: midnight - 1000 });
 	mockRedis(t);
 	const yesterday = { date: "december-31-2026", results: {} };
+	assert.equal(isToday(yesterday.date), true);
 	await cacheData(yesterday);
 	await acquireLock(yesterday.date);
 	t.mock.timers.tick(1000);
