@@ -9,28 +9,6 @@ const decomposeDateString = (date: string) => {
   return { month, day, year, givenMonthIndex };
 };
 
-export const formatDate = (input: Date | string) => {
-  let date: Date;
-
-  if (typeof input === "string") {
-    // parse M/D/YYYY manually
-    const [month, day, year] = input.split("/").map(Number);
-    date = new Date(year, month - 1, day);
-  } else {
-    date = input;
-  }
-
-  if (Number.isNaN(date.getTime())) {
-    throw new Error("Invalid date");
-  }
-
-  const month = MONTHS[date.getMonth()];
-  const day = date.getDate();
-  const year = date.getFullYear();
-
-  return `${month}-${day}-${year}`;
-};
-
 export const parseDate = (date: string): Date => {
   const { day, year, givenMonthIndex, month } = decomposeDateString(date);
 
@@ -94,7 +72,12 @@ export const isAFutureDate = (date: string) => {
   return givenDate <= now;
 };
 
-export const getToday = (): string =>
-  formatDate(new Date().toLocaleDateString(LOCALE, LOCALE_OPTIONS));
+export const getToday = (): string => {
+  const [month, day, year] = new Date()
+    .toLocaleDateString(LOCALE, LOCALE_OPTIONS) // M/D/YYYY
+    .split("/");
+
+  return `${MONTHS[Number(month) - 1]}-${day}-${year}`;
+};
 
 export const isToday = (date: string): boolean => date === getToday();

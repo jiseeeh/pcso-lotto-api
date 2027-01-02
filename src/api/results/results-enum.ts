@@ -1,9 +1,3 @@
-export enum Corporation {
-  LAPU_LAPU_CITY = "LAPU-LAPU CITY(Lucky 7 Games And Amusement Corp.)",
-  OLD_LAPU_LAPU_CITY = "LAPU-LAPU CITY (Lucky 7 Games And Amusement Corp.)",
-  MANDAUE_CITY = "MANDAUE CITY (Piona Trading And Supply Corp.)",
-}
-
 export enum GameID {
   ULTRALOTTO_6_58 = "6/58 Ultra Lotto",
   GRANDLOTTO_6_55 = "6/55 Grand Lotto",
@@ -31,18 +25,6 @@ export enum GameID {
   OLD_SUPER_LOTTO = "Super Lotto 6/49",
 }
 
-export enum GameKeys {
-  WINNING_COMBINATION = "Winning Combination(in any order)",
-  WINNING_COMBINATION_EXACT = "Winning Combination(in exact order)",
-  FIRST_PRIZE = "First Prize",
-  JACKPOT_PRIZE = "Jackpot Prize",
-  NUMBER_OF_WINNERS = "Number of Winner(s)",
-  VISAYAS = "Visayas",
-  MINDANAO = "Mindanao",
-  // ? oldest date available
-  OLD_WINNING_COMBINATION = "Winning Combination",
-}
-
 export enum Month {
   JANUARY = "january",
   FEBRUARY = "february",
@@ -56,14 +38,4 @@ export enum Month {
   OCTOBER = "october",
   NOVEMBER = "november",
   DECEMBER = "december",
-}
-
-export enum ResultTime {
-  MORNING_10_00 = "10:30 AM",
-  AFTERNOON_2_00 = "2:00 PM",
-  AFTERNOON_3_00 = "3:00 PM",
-  AFTERNOON_5_00 = "5:00 PM",
-  EVENING_7_00 = "7:00 PM",
-  EVENING_8_00 = "8:00 PM",
-  EVENING_9_00 = "9:00 PM",
 }

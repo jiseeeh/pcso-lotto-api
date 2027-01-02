@@ -1,12 +1,12 @@
 import type { Request, Response } from "express";
 
 import { RESULTS_BY_DATE_URL } from "../../results/_constants";
-import { getResults } from "../../results/results-service";
+import { extractGameResults } from "./results-parser";
 import { getToday } from "./utils/date";
 
 // The summary page can omit draws that are still on standby after midnight.
 const sendResultsForDate = async (date: string, res: Response) => {
-  const data = await getResults({
+  const data = await extractGameResults({
     url: RESULTS_BY_DATE_URL + date,
     date,
   });

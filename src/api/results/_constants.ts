@@ -1,10 +1,4 @@
-import {
-  Corporation,
-  GameID,
-  GameKeys,
-  Month,
-  ResultTime,
-} from "./results-enum";
+import { GameID, Month } from "./results-enum";
 
 export const RESULTS_BY_DATE_URL =
   "https://www.lottopcso.com/pcso-lotto-result-";
@@ -34,33 +28,6 @@ export const GAME_IDS = [
   GameID.OLD_ULTRA_LOTTO,
 ];
 
-export const RESULTS_TIME = [
-  ResultTime.MORNING_10_00,
-  ResultTime.AFTERNOON_2_00,
-  ResultTime.AFTERNOON_3_00,
-  ResultTime.AFTERNOON_5_00,
-  ResultTime.EVENING_7_00,
-  ResultTime.EVENING_8_00,
-  ResultTime.EVENING_9_00,
-];
-
-export const CORPORATIONS = [
-  Corporation.LAPU_LAPU_CITY,
-  Corporation.MANDAUE_CITY,
-  Corporation.OLD_LAPU_LAPU_CITY,
-];
-
-export const DESCRIPTION_KEYS = [
-  GameKeys.WINNING_COMBINATION,
-  GameKeys.WINNING_COMBINATION_EXACT,
-  GameKeys.VISAYAS,
-  GameKeys.MINDANAO,
-  GameKeys.OLD_WINNING_COMBINATION,
-  GameKeys.JACKPOT_PRIZE,
-  GameKeys.NUMBER_OF_WINNERS,
-  GameKeys.FIRST_PRIZE,
-];
-
 export const MONTHS = [
   Month.JANUARY,
   Month.FEBRUARY,
@@ -76,14 +43,8 @@ export const MONTHS = [
   Month.DECEMBER,
 ];
 
-export const MS_IN_A_SECOND = 1000;
-export const MS_IN_AN_HOUR = 3_600_000;
-
 export const LOCALE = "en-PH";
 export const LOCALE_OPTIONS = {
   hour12: false,
   timeZone: "Asia/Manila",
 };
-
-// june 3 2024
-export const CUTOVER_DATE = new Date(2024, 5, 3);

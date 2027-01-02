@@ -1,5 +1,4 @@
 import type { Express } from "express";
-import { resultsRouterV1 } from "../api/v1/results/results-route";
 import { resultsRouterV2 } from "../api/v2/results/results-route";
 
 export const routerSetup = (app: Express) => {
@@ -7,8 +6,12 @@ export const routerSetup = (app: Express) => {
     res.status(200).send("Nothing exploded yet"),
   );
   app.use("/api/results/today", (_, res) =>
-    res.status(301).redirect("/api/v1/results/today"),
+    res.status(301).redirect("/api/v2/results/today"),
   );
-  app.use("/api/v1/results", resultsRouterV1);
+  app.use("/api/v1", (_, res) =>
+    res.status(410).json({
+      message: "v1 has been removed, please use v2. See /api/v2/docs",
+    }),
+  );
   app.use("/api/v2/results", resultsRouterV2);
 };
